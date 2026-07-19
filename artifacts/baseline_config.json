@@ -1,0 +1,38 @@
+{
+  "catboost_feature_set": "events_advanced_raw",
+  "catboost_iterations": 388,
+  "catboost_params": {
+    "depth": 6,
+    "iterations": 1000,
+    "l2_leaf_reg": 5.0,
+    "learning_rate": 0.04,
+    "random_strength": 1.0
+  },
+  "catboost_weight": 0.2,
+  "feature_set": "events_basic_raw",
+  "lgbm_iterations_by_seed": {
+    "2026": 441,
+    "3407": 360,
+    "42": 422
+  },
+  "lgbm_params": {
+    "class_weight": null,
+    "colsample_bytree": 0.7301066274154215,
+    "learning_rate": 0.026090991995704655,
+    "max_bin": 127,
+    "max_depth": 8,
+    "min_child_samples": 40,
+    "n_estimators": 1800,
+    "num_leaves": 25,
+    "reg_alpha": 2.131809803944359,
+    "reg_lambda": 0.033060540705101664,
+    "subsample": 0.8954461802506362,
+    "subsample_freq": 1
+  },
+  "lgbm_seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "lgbm_weight": 0.8
+}

@@ -1,0 +1,15 @@
+catboost==1.2.10
+ipykernel==7.3.0
+lightgbm==4.7.0
+matplotlib==3.11.1
+nbconvert==7.17.1
+nbformat==5.10.4
+numpy==2.4.6
+optuna==4.9.0
+pandas==3.0.3
+psutil==7.2.2
+pyarrow==25.0.0
+pytest==9.1.1
+ruff==0.15.22
+scikit-learn==1.9.0
+seaborn==0.13.2

@@ -1,0 +1,26 @@
+# local environment
+.venv/
+
+# исходные данные задания
+data/*.csv
+
+# локальные дополнительные эксперименты
+test_sub/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter and tools
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# generated and temporary files
+solution.executed.ipynb
+artifacts/cache/
+artifacts/oof_predictions.parquet
+*.html
+
+# macOS
+.DS_Store

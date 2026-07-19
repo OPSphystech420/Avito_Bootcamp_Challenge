@@ -1,0 +1,71 @@
+{
+  "candidate_id": "S04_context_robust_ensemble",
+  "context_min_count": 500,
+  "feature_set": "events_context_raw",
+  "holdout_used_for_selection": false,
+  "models": [
+    {
+      "iterations": 416,
+      "name": "lgbm_base_seed_42",
+      "params": {
+        "class_weight": null,
+        "colsample_bytree": 0.7301066274154215,
+        "learning_rate": 0.026090991995704655,
+        "max_bin": 127,
+        "max_depth": 8,
+        "min_child_samples": 40,
+        "num_leaves": 25,
+        "random_state": 42,
+        "reg_alpha": 2.131809803944359,
+        "reg_lambda": 0.033060540705101664,
+        "subsample": 0.8954461802506362,
+        "subsample_freq": 1
+      },
+      "weight": 0.3333333333333333
+    },
+    {
+      "iterations": 487,
+      "name": "lgbm_base_seed_3407",
+      "params": {
+        "class_weight": null,
+        "colsample_bytree": 0.7301066274154215,
+        "learning_rate": 0.026090991995704655,
+        "max_bin": 127,
+        "max_depth": 8,
+        "min_child_samples": 40,
+        "num_leaves": 25,
+        "random_state": 3407,
+        "reg_alpha": 2.131809803944359,
+        "reg_lambda": 0.033060540705101664,
+        "subsample": 0.8954461802506362,
+        "subsample_freq": 1
+      },
+      "weight": 0.3333333333333333
+    },
+    {
+      "iterations": 253,
+      "name": "lgbm_hpo_seed_42",
+      "params": {
+        "class_weight": null,
+        "colsample_bytree": 0.8127782081945427,
+        "learning_rate": 0.05257797828836856,
+        "max_bin": 255,
+        "max_depth": 5,
+        "min_child_samples": 110,
+        "min_split_gain": 0.04992313749773183,
+        "num_leaves": 54,
+        "random_state": 42,
+        "reg_alpha": 0.06975299446912339,
+        "reg_lambda": 1.717845178812085,
+        "subsample": 0.8130427658325525,
+        "subsample_freq": 5
+      },
+      "weight": 0.3333333333333333
+    }
+  ],
+  "n_features_base": 174,
+  "n_features_cv_median": 214,
+  "n_features_per_context": 8,
+  "score_transform": "raw_classifier_probability",
+  "unique_feature_union_cv_median": 214
+}

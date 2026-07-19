@@ -1,0 +1,35 @@
+[
+  {
+    "correlation_with_main": 1.0,
+    "development_primary_daily_ap": 0.6931054573539458,
+    "development_secondary_daily_ap": 0.688162322000371,
+    "experiment_id": "S04_context_robust_ensemble",
+    "feature_set": "events_context_raw; context_min_count=500",
+    "file": "submission.csv",
+    "holdout_daily_ap": 0.7008558430147367,
+    "model": "lgbm_ensemble",
+    "sha256": "286c0704dfefd2344cd485d5572ae0ae5b3cfd619a36f8843f63826f812fe95b"
+  },
+  {
+    "correlation_with_main": 0.9961101390282211,
+    "development_primary_daily_ap": 0.6885396090519357,
+    "development_secondary_daily_ap": 0.6819608321108039,
+    "experiment_id": "F06_context_500",
+    "feature_set": "events_context_raw",
+    "file": "submission_best_single.csv",
+    "holdout_daily_ap": null,
+    "model": "lgbm",
+    "sha256": "bc636c68b1dc1ee226780d152648dc2e67d1445812db947352ac234dcda88b27"
+  },
+  {
+    "correlation_with_main": 0.9734086106870781,
+    "development_primary_daily_ap": 0.6768270232623879,
+    "development_secondary_daily_ap": 0.6698469852798623,
+    "experiment_id": "H02_catboost_tuned_context",
+    "feature_set": "events_context_raw",
+    "file": "submission_alternative_model.csv",
+    "holdout_daily_ap": null,
+    "model": "catboost",
+    "sha256": "125684335ea4ef71a0a6e8d47325b9e7d6323e87730e2eae95988f4d5998df8f"
+  }
+]

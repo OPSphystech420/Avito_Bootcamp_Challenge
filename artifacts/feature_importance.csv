@@ -1,0 +1,215 @@
+feature,importance_share,feature_group
+event_ctx_count____OTHER__,0.1261035769068732,Event × context
+event_3d__favorite,0.04114687151590921,История событий
+seller_page_views_30d,0.037322325673330776,Готовые оконные агрегаты
+search_views_90d,0.03675165304851994,Готовые оконные агрегаты
+event_ctx_has____OTHER__,0.03596822540350713,Event × context
+seller_page_views_14d,0.035164693523341325,Готовые оконные агрегаты
+seller_page_views_7d,0.029961647818589048,Готовые оконные агрегаты
+event_price_std,0.02648919648524644,История событий
+event_last_high_intent_ctx_seq,0.02344463058125085,Event × context
+event_price_range,0.022110277258597606,История событий
+lead_source,0.02017785955213332,Контекст назначения
+user_contacts_30d,0.01294419606077972,Готовые оконные агрегаты
+event_src_slot_mean,0.012390143928306516,История событий
+event_ctx_pair_recency_hours__chat_open____OTHER__,0.012355505955699649,Event × context
+photo_swipes_90d,0.012215003555832481,Готовые оконные агрегаты
+search_views_14d,0.011125916628208402,Готовые оконные агрегаты
+search_views_30d,0.010868742978454301,Готовые оконные агрегаты
+item_views_90d,0.010789774115642133,Готовые оконные агрегаты
+event_ctx_pair_recency_hours__call_click____OTHER__,0.0107045193923611,Event × context
+event_recency_days,0.010543244810115064,История событий
+photo_swipes_30d,0.010481981369843796,Готовые оконные агрегаты
+seller_response_rate_30d,0.010175271650281061,Готовые оконные агрегаты
+user_contacts_90d,0.009412780854438554,Готовые оконные агрегаты
+item_views_14d,0.009215226977356085,Готовые оконные агрегаты
+event_history_days,0.009166692885467786,История событий
+item_views_7d,0.009059048498688915,Готовые оконные агрегаты
+user_age_days,0.009006185707954516,"Объект, пользователь и продавец"
+query_refinements_90d,0.008996790808079117,Готовые оконные агрегаты
+item_favorites_90d,0.008301809657239543,Готовые оконные агрегаты
+car_age_years,0.00791971155964934,"Объект, пользователь и продавец"
+similar_item_clicks_14d,0.007786612767531571,Готовые оконные агрегаты
+similar_item_clicks_30d,0.007735977393181338,Готовые оконные агрегаты
+detail_expands_90d,0.007701333467094404,Готовые оконные агрегаты
+search_views_7d,0.007596374949620904,Готовые оконные агрегаты
+event_3d__search,0.007572285826881003,История событий
+event_7d__search,0.007022114684320932,История событий
+event_price_diff_mean,0.006963427401370397,История событий
+event_ctx_seq_nunique,0.006770329079730128,Event × context
+similar_item_clicks_90d,0.0064427393561377255,Готовые оконные агрегаты
+mileage_km_log,0.006312701031894858,"Объект, пользователь и продавец"
+event_src_slot_std,0.006273250202454991,История событий
+chat_opens_90d,0.00609896913801959,Готовые оконные агрегаты
+event_3d__item_view,0.0057830020777258195,История событий
+call_clicks_90d,0.005776605887027953,Готовые оконные агрегаты
+event_count_3d,0.0056318499205951856,История событий
+seller_inventory_count,0.005571586877668018,"Объект, пользователь и продавец"
+saved_search_matches_90d,0.005319403108397449,Готовые оконные агрегаты
+active_days_auto_30d,0.005209543844264381,Готовые оконные агрегаты
+item_views_30d,0.00509907683348528,Готовые оконные агрегаты
+query_refinements_30d,0.00502079900679828,Готовые оконные агрегаты
+event_ctx_pair_recency_hours__favorite__c04,0.004814039115308911,Event × context
+event_ctx_pair_recency_hours__call_click__c08,0.004638229790516642,Event × context
+seller_page_views_90d,0.004602172800942842,Готовые оконные агрегаты
+event_count_total,0.004533403738212742,История событий
+event_ctx_pair_count__chat_open____OTHER__,0.004514289989489508,Event × context
+active_days_auto_90d,0.004472322499349242,Готовые оконные агрегаты
+detail_expands_30d,0.004239239403368105,Готовые оконные агрегаты
+active_days_auto_14d,0.004038454225335138,Готовые оконные агрегаты
+event_14d__item_view,0.003800768937266402,История событий
+user_active_days_30d,0.0037831821599188346,Готовые оконные агрегаты
+event_ctx_pair_recency_hours__chat_open__c02,0.003701533187257867,Event × context
+item_favorites_30d,0.0036674153953222,Готовые оконные агрегаты
+assignment_hour,0.0036201890913361333,Время назначения
+event_ctx_pair_recency_hours__favorite__c02,0.0035528651472533992,Event × context
+event_price_max,0.0035092448510636995,История событий
+event_ctx_pair_recency_hours__favorite__c01,0.0034709538219144655,Event × context
+photo_swipes_14d,0.0034295813084995984,Готовые оконные агрегаты
+call_center,0.0034207723780943318,Контекст назначения
+search_views_3d,0.003367077658123198,Готовые оконные агрегаты
+event_price_min,0.003247396880028397,История событий
+item_views_3d,0.003232716311858463,Готовые оконные агрегаты
+photo_swipes_3d,0.0031211264640149624,Готовые оконные агрегаты
+event_ctx_pair_recency_hours__call_click__c01,0.003075627304516495,Event × context
+event_ctx_pair_recency_hours__favorite__c08,0.003024768058271128,Event × context
+query_refinements_14d,0.0030078853550728275,Готовые оконные агрегаты
+event_ctx_pair_recency_hours__chat_open__c06,0.002958179794704061,Event × context
+event_ctx_pair_recency_hours__chat_open__c01,0.0028595373903272598,Event × context
+photo_swipes_7d,0.002843153270246193,Готовые оконные агрегаты
+detail_expands_14d,0.002825675320392793,Готовые оконные агрегаты
+event_1d__chat_open,0.0027352645244204583,История событий
+car_segment,0.002678461469361091,Контекст назначения
+chat_opens_30d,0.0026133248587444577,Готовые оконные агрегаты
+saved_search_matches_30d,0.0025832984595531906,Готовые оконные агрегаты
+item_price_log,0.00255635753205669,"Объект, пользователь и продавец"
+event_count__item_view,0.0025462422381109903,История событий
+call_clicks_14d,0.00252524688434829,Готовые оконные агрегаты
+leadgen_prev_positive_30d,0.0025199231304214235,История обращений
+event_price_mean,0.002498717796107623,История событий
+event_ctx_pair_recency_hours__call_click__c04,0.002445822881975556,Event × context
+chat_opens_14d,0.0024345018839216225,Готовые оконные агрегаты
+item_views_1d,0.002413078797689889,Готовые оконные агрегаты
+event_1d__search,0.0023933552629710887,История событий
+event_ctx_pair_recency_hours__chat_open__c04,0.002373504981540055,Event × context
+user_contacts_14d,0.002364665223293522,Готовые оконные агрегаты
+leadgen_prev_assigned_90d,0.002297074024612321,История обращений
+event_count_1d,0.002219425849814354,История событий
+saved_search_matches_14d,0.00214513097146912,Готовые оконные агрегаты
+event_3d__chat_open,0.0021407904814925195,История событий
+event_14d__search,0.0021016977852803863,История событий
+event_7d__favorite,0.002076383907742419,История событий
+leadgen_prev_positive_14d,0.0020396917074365518,История обращений
+query_refinements_7d,0.002033320798636785,Готовые оконные агрегаты
+leadgen_prev_assigned_30d,0.0020048495077460856,История обращений
+item_favorites_14d,0.0019202079515242844,Готовые оконные агрегаты
+call_clicks_30d,0.0018844327441116173,Готовые оконные агрегаты
+similar_item_clicks_7d,0.001857003449732217,Готовые оконные агрегаты
+active_days_auto_7d,0.001844021411702317,Готовые оконные агрегаты
+item_favorites_7d,0.0018216748438116834,Готовые оконные агрегаты
+assignment_weekday,0.0017209276234063159,Время назначения
+event_ctx_pair_recency_hours__call_click__c02,0.0016939863512044153,Event × context
+region,0.0015981422498277482,Контекст назначения
+event_7d__item_view,0.0015564773527745144,История событий
+event_src_slot_nunique,0.0015555776115503143,История событий
+event_count_14d,0.001520533867700214,История событий
+event_count_7d,0.0015010125400956138,История событий
+event_1d__call_click,0.0014867094471237804,История событий
+leadgen_prev_assigned_7d,0.00145839992590068,История обращений
+call_clicks_7d,0.0014561649130589137,Готовые оконные агрегаты
+event_last_ctx_seq,0.0014535342605951132,Event × context
+event_ctx_pair_count__call_click____OTHER__,0.0014199130162440463,Event × context
+event_7d__chat_open,0.0013865014500708795,История событий
+user_contacts_7d,0.0013534729801117126,Готовые оконные агрегаты
+detail_expands_7d,0.0013175023975498122,Готовые оконные агрегаты
+prior_assignments_30d,0.0013060265950325788,Готовые оконные агрегаты
+event_ctx_pair_recency_hours__chat_open__c08,0.001300996471792612,Event × context
+user_tenure_bucket,0.0012750928858624117,Контекст назначения
+event_ctx_count__c04,0.0012744686690897118,Event × context
+event_ctx_count__c02,0.0012527552516041448,Event × context
+active_days_auto_3d,0.001251072479951478,Готовые оконные агрегаты
+event_ctx_pair_recency_hours__favorite__c06,0.0012283535747344778,Event × context
+event_count__call_click,0.0012213345821092446,История событий
+photo_swipes_1d,0.0012040268527273776,Готовые оконные агрегаты
+event_30d__item_view,0.0011979405004489778,История событий
+similar_item_clicks_1d,0.0011964319655447778,Готовые оконные агрегаты
+event_ctx_count__c06,0.0011738971255837775,Event × context
+search_views_1d,0.0011695689458187442,Готовые оконные агрегаты
+lead_channel,0.0011408624740625436,Контекст назначения
+leadgen_prev_answered_90d,0.0011197528957463104,История обращений
+event_1d__item_view,0.0011093115063778103,История событий
+event_ctx_count__c01,0.0011033088803188435,Event × context
+event_count__chat_open,0.0010753876359065433,История событий
+event_ctx_pair_recency_hours__call_click__c06,0.001065590244070143,Event × context
+similar_item_clicks_3d,0.0010539817812946764,Готовые оконные агрегаты
+event_14d__call_click,0.0010152823383233426,История событий
+event_count_30d,0.0009943685161005757,История событий
+event_1d__favorite,0.0009860474405136758,История событий
+leadgen_prev_positive_90d,0.0009629103093538755,История обращений
+leadgen_prev_assigned_14d,0.0009314956304844418,История обращений
+event_count__search,0.0009104770660742082,История событий
+saved_search_matches_7d,0.0008345483397460076,Готовые оконные агрегаты
+query_refinements_3d,0.0008239330170366077,Готовые оконные агрегаты
+user_contacts_3d,0.0008111315065869407,Готовые оконные агрегаты
+event_active_days,0.0007936436755006073,История событий
+detail_expands_1d,0.0007782006623829405,Готовые оконные агрегаты
+event_7d__call_click,0.0007444420726739735,История событий
+event_count__favorite,0.00073490444425294,История событий
+detail_expands_3d,0.0007289565728593068,Готовые оконные агрегаты
+event_ctx_count__c08,0.0007262849459995734,Event × context
+event_3d__call_click,0.0006943797218158397,История событий
+item_favorites_3d,0.0006689771658292396,Готовые оконные агрегаты
+event_14d__favorite,0.000651608692524006,История событий
+call_clicks_3d,0.000604178946261939,Готовые оконные агрегаты
+leadgen_prev_assigned_3d,0.000554420151688405,История обращений
+event_14d__chat_open,0.0005241446465347715,История событий
+chat_opens_7d,0.0005176478155835048,Готовые оконные агрегаты
+active_days_auto_1d,0.0004922397709194379,Готовые оконные агрегаты
+leadgen_prev_answered_14d,0.0004866902300313712,История обращений
+event_type_nunique,0.0004417567159810374,История событий
+event_30d__chat_open,0.000431447667271104,История событий
+leadgen_prev_answered_30d,0.0004306268205046373,История обращений
+chat_opens_3d,0.0004106262893985038,Готовые оконные агрегаты
+leadgen_prev_answered_7d,0.00035060680332456995,История обращений
+event_30d__search,0.0003431732531072698,История событий
+seller_page_views_3d,0.0003383069497459365,Готовые оконные агрегаты
+event_30d__call_click,0.00030901525519800286,История событий
+saved_search_matches_3d,0.00027829458186830257,Готовые оконные агрегаты
+event_30d__favorite,0.00027478759250752023,История событий
+user_contacts_1d,0.00024410621419810225,Готовые оконные агрегаты
+chat_opens_1d,0.00020644331511906856,Готовые оконные агрегаты
+event_ctx_pair_count__call_click__c06,0.00018970013248690177,Event × context
+item_favorites_1d,0.00017325984132386825,Готовые оконные агрегаты
+price_bucket,0.00016376729224176819,Контекст назначения
+event_ctx_pair_count__call_click__c01,0.0001410321416045749,Event × context
+query_refinements_1d,0.0001259803508645878,Готовые оконные агрегаты
+event_ctx_pair_count__favorite__c04,0.00011447388723646773,Event × context
+event_ctx_pair_count__chat_open__c02,0.00011252413868818664,Event × context
+leadgen_prev_assigned_1d,0.00010851740230383039,История обращений
+leadgen_prev_positive_3d,9.780421600252244e-05,История обращений
+event_ctx_pair_count__call_click__c08,9.320954309410457e-05,Event × context
+event_ctx_has__c04,7.798431176183074e-05,Event × context
+event_ctx_pair_count__favorite__c01,7.54314380918579e-05,Event × context
+leadgen_prev_positive_1d,7.33244361134703e-05,История обращений
+saved_search_matches_1d,7.300779903023061e-05,Готовые оконные агрегаты
+event_ctx_pair_count__call_click__c02,6.974295690809807e-05,Event × context
+event_ctx_pair_count__favorite__c02,6.623248440460258e-05,Event × context
+event_ctx_pair_count__chat_open__c04,5.820552502852824e-05,Event × context
+event_ctx_pair_count__chat_open__c01,5.43792307863532e-05,Event × context
+event_ctx_pair_count__favorite__c06,5.0808311933698996e-05,Event × context
+call_clicks_1d,4.602466752778761e-05,Готовые оконные агрегаты
+event_ctx_has__c08,4.57760778509232e-05,Event × context
+event_ctx_pair_count__call_click__c04,4.38509335290245e-05,Event × context
+event_ctx_pair_count__chat_open__c06,4.331623860178069e-05,Event × context
+seller_page_views_1d,4.255150766482297e-05,Готовые оконные агрегаты
+event_ctx_pair_count__favorite__c08,3.685464499313274e-05,Event × context
+event_ctx_pair_count__favorite____OTHER__,3.470793428054623e-05,Event × context
+leadgen_prev_positive_7d,3.451384295466394e-05,История обращений
+event_ctx_pair_count__chat_open__c08,3.25260070241623e-05,Event × context
+leadgen_prev_answered_1d,2.1411801048454496e-05,История обращений
+leadgen_prev_answered_3d,1.6424425969983808e-05,История обращений
+event_ctx_pair_recency_hours__favorite____OTHER__,4.836956449099167e-06,Event × context
+event_ctx_has__c02,4.590068714966271e-06,Event × context
+is_weekend,3.3459873607338174e-06,Время назначения
+event_ctx_has__c06,0.0,Event × context
+event_ctx_has__c01,0.0,Event × context

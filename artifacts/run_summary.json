@@ -1,0 +1,29 @@
+{
+  "context_vocabulary": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08"
+  ],
+  "feature_count": 230,
+  "leakage_report": {
+    "events_after_assignment": 16124,
+    "events_before_assignment": 238581,
+    "events_equal_assignment": 0,
+    "events_matched_to_leads": 254705,
+    "events_total": 254705,
+    "future_event_share": 0.06330460729078738,
+    "leads_without_past_events": 23
+  },
+  "n_test_dates": 5,
+  "score_max": 0.9945284494713587,
+  "score_mean": 0.20750563294052332,
+  "score_min": 0.003377617998680551,
+  "score_unique": 4306,
+  "submission_sha256": "286c0704dfefd2344cd485d5572ae0ae5b3cfd619a36f8843f63826f812fe95b",
+  "test_rows": 4306,
+  "train_rows": 13694
+}

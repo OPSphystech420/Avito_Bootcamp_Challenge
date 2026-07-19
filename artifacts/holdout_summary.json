@@ -1,0 +1,25 @@
+{
+  "baseline": {
+    "daily_ap_mean": 0.6811861750517242,
+    "daily_ap_min": 0.6470629554382568,
+    "daily_ap_std": 0.03682183237452552,
+    "experiment_id": "E08_lgbm_multiseed",
+    "ordinary_ap": 0.6785371679366087
+  },
+  "candidate": {
+    "daily_ap_mean": 0.7008558430147367,
+    "daily_ap_min": 0.6621341491061289,
+    "daily_ap_std": 0.03856015020296574,
+    "experiment_id": "S04_context_robust_ensemble",
+    "ordinary_ap": 0.6981254019940502
+  },
+  "config_sha256": "635653b9c526fd11e70ae5f78dac44e82108a516573a6bcde78da1c0c1564b9e",
+  "first_attempt": "остановлен до расчета метрик из-за проверки динамического числа context-признаков",
+  "holdout_attempts": 2,
+  "holdout_opened_after_candidate_freeze": true,
+  "paired_vs_baseline": {
+    "mean_delta": 0.019669667963012616,
+    "wins": 5,
+    "worst_delta": 0.003504267004415307
+  }
+}

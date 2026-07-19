@@ -1,0 +1,15 @@
+{
+  "class_weight": null,
+  "colsample_bytree": 0.8127782081945427,
+  "learning_rate": 0.05257797828836856,
+  "max_bin": 255,
+  "max_depth": 5,
+  "min_child_samples": 110,
+  "min_split_gain": 0.04992313749773183,
+  "n_estimators": 1800,
+  "num_leaves": 54,
+  "reg_alpha": 0.06975299446912339,
+  "reg_lambda": 1.717845178812085,
+  "subsample": 0.8130427658325525,
+  "subsample_freq": 5
+}
