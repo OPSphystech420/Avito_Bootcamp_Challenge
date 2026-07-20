@@ -1,16 +1,19 @@
 # Приоритизация обращений: Classic ML
 
-Модель оценивает вероятность целевого действия в течение пяти дней и ранжирует обращения внутри каждой даты назначения.
+Модель оценивает вероятность успешного целевого действия в течение пяти дней после назначения и ранжирует обращения внутри каждого дня.
 
-> **Итог:** равновесный ансамбль из трех LightGBM с fold-safe `event_type × ctx_seq` признаками. Основная development CV — `0.69311 ± 0.02461`, дополнительная CV — `0.68816`, фиксированный временной holdout — `0.70086`. Все события фильтруются строгим условием `event_ts < assignment_ts`.
+> [!NOTE]
+> На скрытой тестовой выборке получено **Daily AP = 0.71248** и **Average Precision = 0.71375**. Локальные метрики ниже использовались для выбора признаков и моделей до отправки решения.
+
+**Итоговый подход:** ансамбль из трех LightGBM с fold-safe признаками `event_type × ctx_seq`. Основная временная CV составила `0.69311 ± 0.02461`, дополнительная CV — `0.68816 ± 0.02733`, фиксированный временной holdout — `0.70086`.
 
 ```mermaid
 flowchart LR
-    A[train / test] --> B[Проверка данных]
-    C[events] --> D[event_ts меньше assignment_ts]
+    A[train.csv / test.csv] --> B[Проверка данных]
+    C[events.csv] --> D[event_ts меньше assignment_ts]
     B --> E[Табличные признаки]
-    D --> F[Event features]
-    E --> G[Временная CV]
+    D --> F[Признаки из событий]
+    E --> G[Временная валидация]
     F --> G
     G --> H[3 LightGBM]
     H --> I[submission.csv]
@@ -18,24 +21,26 @@ flowchart LR
 
 ## Подход
 
-- Основная схема: шесть expanding folds, следующий день используется для validation.
-- Дополнительная схема: три expanding folds с двухдневными validation-блоками.
-- Последние пять дат train образуют фиксированный временной holdout. Он не использовался в текущем цикле выбора признаков, параметров или весов.
-- `FeatureSpec` обучает context vocabulary только на train-части каждого fold; rare и unseen значения переходят в `__OTHER__`.
-- Raw `lead_id` и `user_id`, дневные ranks, percentiles и статистики полного будущего дня исключены.
-- Score каждого обращения вычисляется независимо и находится в `[0, 1]`.
+1. Основная схема валидации состоит из шести expanding folds: модель обучается на прошлом и проверяется на следующем дне.
+2. Дополнительная схема содержит три expanding folds с двухдневными validation блоками.
+3. Последние пять дат train используются как фиксированный временной holdout и не участвуют в текущем цикле выбора признаков, параметров или весов.
+4. `FeatureSpec` формирует словарь контекстов только по train части каждого fold. Редкие и неизвестные значения переходят в `__OTHER__`.
+5. Raw `lead_id`, `user_id`, дневные ranks, percentiles и статистики полного будущего дня не используются.
+6. Score каждого обращения вычисляется независимо и находится в `[0, 1]`.
 
-| Вариант | Основная Daily AP | Дополнительная Daily AP | Min |
+| Модель | Основная Daily AP | Дополнительная Daily AP | Минимум по дню |
 |---|---:|---:|---:|
-| Старый LightGBM, 3 seed | 0.65518 | 0.64930 | 0.61433 |
-| LightGBM + context-взаимодействия | 0.68854 | 0.68196 | 0.65476 |
-| Финальный LightGBM ensemble | **0.69311** | **0.68816** | **0.66196** |
+| LightGBM, 3 seed | 0.65518 | 0.64930 | 0.61433 |
+| LightGBM + взаимодействия событий и контекста | 0.68854 | 0.68196 | 0.65476 |
+| **Финальный ансамбль LightGBM** | **0.69311** | **0.68816** | **0.66196** |
 
-Финальный ансамбль улучшил single context model на `+0.00457` основной и `+0.00620` дополнительной CV, выиграл 5 из 6 дней. CatBoost-blend добавлял только `+0.00056` и был отклонен как неоправданное усложнение. На фиксированном holdout новый candidate получил `0.70086` против `0.68119` у старого LightGBM; эта оценка приведена только как финальная диагностика.
+На основной CV финальный ансамбль улучшил одиночную модель с context-признаками на `+0.00457` и выиграл 5 из 6 дней. Добавление CatBoost давало только `+0.00056`, поэтому более сложный ансамбль был отклонен.
+
+На временном holdout новый вариант получил `0.70086` против `0.68119` у предыдущего LightGBM. Эта оценка использовалась только как финальная диагностика после фиксации решения.
 
 ## Данные
 
-После скачивания архива ожидается такая структура:
+После скачивания архива ожидается следующая структура:
 
 ```text
 data/
@@ -44,23 +49,34 @@ data/
 └── events.csv
 ```
 
-CSV исключены через `.gitignore` и не включаются в публичный репозиторий.
+Исходные CSV не включаются в публичный репозиторий
+
+> [!NOTE]
+> В `events.csv` найдено 16 124 события после момента назначения, или 6.33% совпавших событий. Они исключаются до любых агрегаций строгим условием `event_ts < assignment_ts`. События ровно в момент назначения также не допускаются.
 
 ## Запуск на macOS и Linux
 
-Требуются CPython 3.11 или 3.12, `pip` и `venv`.
+Требуются CPython 3.11 или 3.12, `pip` и модуль `venv`.
 
 ```bash
 python3 --version
 python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip setuptools wheel
 .venv/bin/python -m pip install -r requirements.txt
+```
+
+Проверка и полный запуск:
+
+```bash
 .venv/bin/python -m pytest -q
 .venv/bin/python -m ruff check . --exclude .venv
 .venv/bin/python run_solution.py
 ```
 
-Выполнение notebook с чистого kernel:
+> [!TIP]
+> Для воспроизведения итогового `submission.csv` достаточно запустить `run_solution.py`. Скрипты из `scripts/` нужны только для повторения baseline, ablation, настройки моделей и проверки ансамблей.
+
+Выполнение:
 
 ```bash
 .venv/bin/jupyter nbconvert \
@@ -70,14 +86,16 @@ python3 -m venv .venv
   --ExecutePreprocessor.timeout=-1
 ```
 
-Platform notes:
+Примечания:
 
 - macOS: при необходимости `brew install python@3.11 libomp`;
 - Ubuntu/Debian: пакеты `python3`, `python3-venv`, `python3-pip`, `libgomp1`.
 
-Финальный прогон выполнен на MacBook Pro M4 Max, macOS arm64, CPython 3.11. Код не зависит от абсолютных путей и рассчитан на обычный CPU-запуск в macOS или Linux.
+Финальный прогон выполнен на macOS arm64, CPython 3.11
 
 ## Эксперименты
+
+Основные исследовательские этапы можно повторить отдельно:
 
 ```bash
 .venv/bin/python scripts/run_experiments.py --stage baseline
@@ -90,10 +108,26 @@ Platform notes:
 
 `scripts/evaluate_holdout.py` предназначен только для финальной отчетной проверки после заморозки candidate. Численный журнал находится в `artifacts/experiment_results.csv`.
 
+## Постобработка score (E11)
+
+Отдельно проверены четыре [преобразования](artifacts/test_e11) финального score:
+
+| Преобразование | Основная Daily AP | Дополнительная Daily AP |
+|---|---:|---:|
+| Raw probability | 0.693105 | 0.688162 |
+| Global sigmoid | 0.693105 | 0.688162 |
+| OOF percentile | 0.693105 | 0.688162 |
+| Daily rank | 0.693105 | 0.688162 |
+
+Все четыре преобразования сохранили порядок обращений внутри дня, поэтому Daily AP не изменился
+
+В финальном решении оставлен `raw probability`: этот вариант не требует знания полного дневного батча, сохраняет вероятностный смысл score и подходит для независимого скоринга
+
 ## Структура
 
 ```text
 .
+├── .gitignore
 ├── README.md
 ├── requirements.txt
 ├── quickstart.ipynb
@@ -103,7 +137,6 @@ Platform notes:
 ├── submission.csv
 ├── data/
 ├── src/
-│   ├── __init__.py
 │   ├── config.py
 │   ├── features.py
 │   ├── metrics.py
@@ -123,33 +156,22 @@ Platform notes:
 │   ├── evaluate_ensembles.py
 │   └── evaluate_holdout.py
 └── artifacts/
-    ├── baseline_config.json
-    ├── blend_search.csv
-    ├── catboost_params.json
-    ├── catboost_tuning_candidates.csv
-    ├── cv_per_day.csv
     ├── experiment_results.csv
-    ├── feature_group_importance.csv
-    ├── feature_importance.csv
     ├── final_config.json
-    ├── holdout_per_day.csv
+    ├── feature_importance.csv
+    ├── feature_group_importance.csv
     ├── holdout_summary.json
-    ├── hpo_lgbm_params.json
-    ├── leakage_report.csv
-    ├── optuna_trials.csv
-    ├── run_summary.json
-    ├── tuning_candidates.csv
     ├── validation_folds.csv
+    ├── test_e11/
     └── candidates/
-        ├── metadata.json
-        ├── submission_alternative_model.csv
-        └── submission_best_single.csv
 ```
 
-## Файлы для отправки
+## Воспроизводимость
 
-1. `submission.csv` — финальный candidate;
-2. `artifacts/candidates/submission_best_single.csv` — более простой single LightGBM;
-3. `artifacts/candidates/submission_alternative_model.csv` — настроенный CatBoost для модельной диверсификации.
+- random seed зафиксированы для NumPy, LightGBM, CatBoost и Optuna;
+- категориальные словари формируются только по обучающей части каждого fold;
+- число деревьев финальных моделей зафиксировано в `artifacts/final_config.json`;
+- проверки временной утечки, метрики и формата submission находятся в `tests/`;
+- итоговый файл создается в корне проекта как `submission.csv`.
 
-Holdout использовался только для первого файла. Метрики, SHA-256 и корреляции кандидатов сохранены в `artifacts/candidates/metadata.json`. Автоматической отправки на платформу нет.
+Альтернативные модели и их метаданные сохранены в `artifacts/candidates/` только для аудита
